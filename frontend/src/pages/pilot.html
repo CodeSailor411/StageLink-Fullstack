@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f30">
+  <meta name="description" content="Stages et PFE en biomédical, santé numérique et disciplines connexes en Tunisie et en France.">
+  <title>StageLink · Stages et PFE biomédicaux</title>
+  <link rel="icon" href="/assets/stagelink-emblem-128.png" type="image/png">
+  <link rel="stylesheet" href="/static/pilot.css">
+  <script src="/config.js"></script>
+  <script type="module" src="/static/pilot.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au contenu</a>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#catalogue" aria-label="StageLink, accueil">
+        <img src="/assets/stagelink-emblem-128.png" width="42" height="42" alt="">
+        <span>Stage<span>Link</span></span>
+      </a>
+      <nav id="navigation" aria-label="Navigation principale"></nav>
+      <div class="sidebar-note"><span class="status-dot"></span> Sources publiques</div>
+    </aside>
+    <div class="workspace">
+      <header class="topbar">
+        <span class="breadcrumb">Espace étudiant <span aria-hidden="true">/</span> <strong id="breadcrumb">Catalogue</strong></span>
+        <div class="topbar-actions">
+          <div class="market">Tunisie · France</div>
+          <button class="btn btn-outline preference-button" type="button" data-open-orientation>Mes préférences</button>
+        </div>
+      </header>
+      <main id="main" tabindex="-1" aria-busy="true">
+        <div class="loading" role="status">Ouverture de StageLink…</div>
+      </main>
+      <footer><a href="#catalogue">StageLink</a><span>Stages et projets de fin d’études</span></footer>
+    </div>
+  </div>
+  <dialog id="dialog"></dialog>
+  <dialog id="orientation-dialog" aria-labelledby="orientation-title"></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <noscript>Active JavaScript pour consulter le catalogue StageLink.</noscript>
+</body>
+</html>

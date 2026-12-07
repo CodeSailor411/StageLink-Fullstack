@@ -1,0 +1,10 @@
+flask>=3.0
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.0
+pyyaml>=6.0
+gunicorn>=22.0
+# optional, only for JavaScript-rendered sources (render: true in sources.yaml):
+# playwright>=1.45
+waitress>=3.0
+-r requirements-pdf.txt

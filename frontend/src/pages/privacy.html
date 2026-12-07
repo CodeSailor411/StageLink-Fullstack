@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="prose">
+  <h1>Privacy policy</h1>
+  <p class="meta">Last updated: {{ site.updated }}</p>
+
+  <h2>Who is responsible</h2>
+  <p>{{ site.legal_name|ph }}, {{ site.address|ph }} ({{ site.registration|ph }}). Contact: <a href="mailto:{{ site.email }}">{{ site.email|ph }}</a>.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><strong>No account, no cookies, no analytics or advertising trackers.</strong> You can browse and search without giving us any personal information.</li>
+    <li><strong>Technical logs.</strong> Like any website, our servers and hosting providers receive your IP address, the date and time, the pages or API addresses requested and your browser type. We use them to run and secure the Site and keep them for {{ site.log_retention|ph }}.</li>
+    <li><strong>Your searches.</strong> The filters and keywords you choose are sent to our server to return results. They are not linked to your identity and are not kept beyond the technical logs above.</li>
+    <li><strong>"My application details".</strong> If you fill in this form, your name, studies, phone, availability and short presentation are stored only in your own browser (local storage) so we can write your application e-mails. They are never sent to us. Pressing <em>Apply by e-mail</em> opens your own mail application: the message goes from you to the employer and does not pass through our servers. You can erase these details at any time by clearing this site's data in your browser.</li>
+  </ul>
+
+  <h2>Contact details inside listings</h2>
+  <p>Listings can include business contact details (for example a recruitment e-mail address or phone number) that the source website published. We display them to help students
+     apply for the internship concerned. If you are one of these contacts and want your details removed, write to us and we will remove them promptly.</p>
+
+  <h2>Why we process data</h2>
+  <p>To operate, secure and improve the Site (our legitimate interest) and to show publicly available internship information to people looking for one.
+     We do not sell personal data.</p>
+
+  <h2>Who receives data</h2>
+  <p>Our hosting providers act on our behalf: {{ site.frontend_host|ph }} (website) and {{ site.backend_host|ph }} (server and database).
+     Data may be processed in the countries where they operate. We disclose data to authorities only when the law requires it.</p>
+
+  <h2>Your rights</h2>
+  <p>Under Tunisian law on the protection of personal data (Organic Law No. 2004-63 of 27 July 2004) and, where it applies to you, the GDPR,
+     you may ask to access, correct or delete your personal data, or object to its processing. Write to
+     <a href="mailto:{{ site.email }}">{{ site.email|ph }}</a>. You may also complain to the data protection authority of your country.</p>
+
+  <h2>Security</h2>
+  <p>The Site is served over HTTPS and we limit what is stored. No system is perfectly secure, so we cannot guarantee absolute security.</p>
+
+  <h2>Changes</h2>
+  <p>We will update this page if our practices change and show the date above.</p>
+</main>
+{% endblock %}

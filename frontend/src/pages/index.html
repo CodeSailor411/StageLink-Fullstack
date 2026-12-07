@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<main>
+  <section class="hero">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="/assets/stagelink-logo-dark.png"><img class="hero-mark" src="/assets/stagelink-logo.png" alt="{{ site.company }}" width="280" height="172"></picture>
+    <h1>Find your biomedical internship.</h1>
+    <p>{{ site.company }} gathers internship offers for biomedical engineering, medical biotechnology and audiology students,
+       and shows you the subject, who offers it and how to reach them.</p>
+    <div class="cta">
+      <a class="btn-secondary" href="/pilote/" lang="fr">Explorer le catalogue StageLink</a>
+      <a class="btn-primary" href="/tunisia/">Internships in Tunisia</a>
+      <a class="btn-secondary" href="/international/">Internships abroad</a>
+    </div>
+  </section>
+
+  <section class="grid3">
+    <article>
+      <h2>Bachelor's (Licence)</h2>
+      <p>Biomedical Engineering (instrumentation, imaging, embedded systems, medical computing), Medical Biotechnology (diagnosis, bio-production) and Hearing Aid Audiology.</p>
+    </article>
+    <article>
+      <h2>Preparatory cycles</h2>
+      <p>Biology&ndash;Geology and the integrated preparatory cycles in Biomedical Engineering and Health Biotechnology Engineering.</p>
+    </article>
+    <article>
+      <h2>Master's</h2>
+      <p>Professional masters (GBM, SEEEM, BioMis) and the research master in radiophysics, biophysics and biomedical signals, and medical imaging.</p>
+    </article>
+  </section>
+
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Choose a window:</strong> Tunisia or abroad.</li>
+      <li><strong>Filter</strong> by level, programme and track.</li>
+      <li><strong>Open the posting</strong> or contact the organisation directly.</li>
+    </ol>
+    <p class="note">Offers are collected automatically from third-party websites and can be incomplete or out of date.
+       Check the original posting before you apply.</p>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="prose">
+  <h1>Terms of use</h1>
+  <p class="meta">Last updated: {{ site.updated }}</p>
+
+  <h2>1. The service</h2>
+  <p>This website ("the Site") is published by {{ site.legal_name|ph }} ("{{ site.company }}", "we"). It helps students and graduates in
+     biomedical engineering, medical biotechnology and audiology find internships, in Tunisia and abroad. By using the Site you accept these terms.
+     If you do not accept them, please do not use the Site.</p>
+
+  <h2>2. Listings come from third parties</h2>
+  <ul>
+    <li>Internship information is collected automatically from third-party websites. We do not write, verify or endorse it, and we are not the employer, recruiter or intermediary for any internship.</li>
+    <li>Information may be incomplete, out of date, wrongly classified (for example the study level or programme) or already filled. Always check the original posting.</li>
+    <li>Contact details are shown exactly as published by the source. Use them only to apply for the internship concerned.</li>
+    <li>Never pay a fee to obtain an internship and be careful with offers that ask for money, identity documents or bank details.</li>
+  </ul>
+
+  <h2>3. Acceptable use</h2>
+  <p>You agree not to:</p>
+  <ul>
+    <li>copy, scrape or systematically extract the Site's content or its compilation of listings, or resell or republish it, without our written permission;</li>
+    <li>use contact details found on the Site for unsolicited marketing, spam or any purpose other than applying for the internship concerned;</li>
+    <li>disrupt or overload the Site or its servers, or try to access parts of it that are not public;</li>
+    <li>use the Site in a way that is unlawful or that infringes the rights of others.</li>
+  </ul>
+
+  <h2>4. Intellectual property</h2>
+  <p>The Site, its software, design, texts, the compilation and arrangement of listings, the name "{{ site.company }}" and the {{ site.company }} logo are
+     protected by copyright and other intellectual property rights and belong to {{ site.company }}. &copy; {{ site.year }} {{ site.company }}. All rights reserved.
+     We grant you a personal, non-exclusive, non-transferable right to use the Site for your own internship search. No other right is granted.</p>
+  <p>Names, trademarks, logos and posting content belonging to third parties remain the property of their owners. They are displayed only to identify
+     the offer and link back to the original source. Their appearance on the Site does not imply any affiliation or endorsement.</p>
+
+  <h2>5. Corrections and removal requests</h2>
+  <p>If you are the author of a listing or the organisation concerned and want it corrected or removed, or if you believe content on the Site infringes your rights,
+     write to <a href="mailto:{{ site.email }}">{{ site.email|ph }}</a> with the link to the page and the reason. We will review the request promptly and act where it is justified.</p>
+
+  <h2>6. No warranty; limitation of liability</h2>
+  <p>The Site is provided "as is" and "as available". To the fullest extent permitted by law, we give no warranty about the accuracy, completeness,
+     availability or suitability of the Site or of any listing, and we are not liable for losses arising from your use of the Site or from your dealings with third parties
+     found through it. Nothing in these terms excludes liability that cannot be excluded by law.</p>
+
+  <h2>7. External links</h2>
+  <p>The Site links to websites we do not control. We are not responsible for their content, availability or practices.</p>
+
+  <h2>8. Changes</h2>
+  <p>We may update these terms and the Site at any time. The date above shows the latest version; continuing to use the Site after a change means you accept it.</p>
+
+  <h2>9. Governing law</h2>
+  <p>These terms are governed by {{ site.governing_law }}. Disputes fall under the jurisdiction of {{ site.courts|ph }}, without prejudice to any mandatory consumer rights you may have.</p>
+
+  <h2>10. Contact</h2>
+  <p><a href="mailto:{{ site.email }}">{{ site.email|ph }}</a></p>
+</main>
+{% endblock %}

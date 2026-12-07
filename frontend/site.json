@@ -1,0 +1,17 @@
+{
+  "company": "StageLink",
+  "tagline": "Biomedical internships, Tunisia and abroad",
+  "domain": "https://www.YOUR-DOMAIN",
+  "api_base": "http://127.0.0.1:8000",
+  "email": "contact@YOUR-DOMAIN",
+  "legal_name": "[StageLink: full legal name and legal form, e.g. SARL / SUARL / sole trader]",
+  "registration": "[RNE / tax identification number]",
+  "address": "[Registered address]",
+  "publication_director": "[Name of the person responsible for the publication]",
+  "frontend_host": "[Frontend hosting provider, country]",
+  "backend_host": "[Backend hosting provider, country]",
+  "log_retention": "[30 days: confirm in your hosting provider's settings]",
+  "governing_law": "the laws of Tunisia",
+  "courts": "the competent courts of [city], Tunisia",
+  "updated": "21 November 2026"
+}

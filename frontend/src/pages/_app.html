@@ -1,0 +1,57 @@
+<div id="app" data-region="{{ region }}">
+  <section class="intro">
+    <h1>{{ heading }}</h1>
+    <p>{{ lead }}</p>
+  </section>
+
+  <section class="filters" aria-label="Filters">
+    <label>Level <select id="level"></select></label>
+    <label>Programme <select id="program"></select></label>
+    <label>Track <select id="track"></select></label>
+    <label class="grow">Search <input id="q" type="search" maxlength="100" placeholder="title, company, keyword..."></label>
+    <details id="skills-box" class="skills">
+      <summary id="skills-summary">Skills</summary>
+      <div id="skills-list" class="skills-list"></div>
+    </details>
+    <label class="check"><input id="has_contact" type="checkbox"> Only with contact info</label>
+    <label class="check" title="Hide postings that never mention a study level"><input id="strict_level" type="checkbox"> Strict level</label>
+    <label class="check" title="Hide internships that only match through a related field (for example embedded electronics) and contain no explicit biomedical keyword"><input id="core_only" type="checkbox"> Biomedical keywords only</label>
+    <div class="actions"><button id="refresh" type="button" hidden>Search for new internships</button><button id="add" type="button" class="btn" hidden>Add an internship</button><a id="linkedin" class="btn" target="_blank" rel="noopener noreferrer" title="Opens LinkedIn in a new tab with this search already filled in. You use your own LinkedIn account; StageLink never reads LinkedIn.">Search on LinkedIn &#8599;</a><a id="export" class="btn" href="#">Export CSV</a><button id="profile-open" type="button" class="btn" title="Saved only in this browser. Used to write your application e-mails.">My application details</button></div>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <div id="report" class="report" hidden></div>
+  <p id="count" class="count"></p>
+  <div id="results" class="results"></div>
+  <div class="more"><button id="more" type="button" hidden>Load more</button></div>
+  <dialog id="add-dialog">
+    <form id="add-form" class="form-grid" novalidate>
+      <h2>Add an internship</h2>
+      <label>Paste the whole offer here and press Fill in (optional)<textarea id="f-paste" rows="3" maxlength="20000"></textarea></label>
+      <button type="button" id="f-fill" class="btn">Fill in the form from this text</button>
+      <label>Subject *<input id="f-title" maxlength="200" required></label>
+      <label>Offered by (company, hospital, school...)<input id="f-org" maxlength="200"></label>
+      <label>Contact e-mail<input id="f-email" type="email" maxlength="200"></label>
+      <label>Contact phone<input id="f-phone" maxlength="40"></label>
+      <label>Link to the offer (for example the LinkedIn post)<input id="f-url" type="url" maxlength="500" placeholder="https://"></label>
+      <label>City<input id="f-location" maxlength="100"></label>
+      <label>Where is it?<select id="f-region"><option value="tunisia">Tunisia</option><option value="international">International</option></select></label>
+      <label>Notes (level, field, anything useful: helps filing it under the right programme)<textarea id="f-notes" rows="3" maxlength="3000"></textarea></label>
+      <p id="add-error" class="bad" role="alert"></p>
+      <div class="dialog-actions"><button type="button" id="add-cancel" class="btn">Cancel</button><button type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <dialog id="profile-dialog">
+    <form id="profile-form" class="form-grid" novalidate>
+      <h2>My application details</h2>
+      <p class="hint">Used to write your application e-mail when you press <strong>Apply</strong>. They are stored only in this browser and are never sent to StageLink.</p>
+      <label>Full name<input id="p-name" maxlength="100" autocomplete="name"></label>
+      <label>Studies (for example: 3rd year Biomedical Engineering, ISBS Sfax)<input id="p-studies" maxlength="150"></label>
+      <label>Phone<input id="p-phone" maxlength="40" autocomplete="tel"></label>
+      <label>Internship period (for example: 1 July to 31 August)<input id="p-period" maxlength="100"></label>
+      <label>Two lines about you (skills, projects)<textarea id="p-about" rows="3" maxlength="500"></textarea></label>
+      <div class="dialog-actions"><button type="button" id="p-cancel" class="btn">Cancel</button><button type="submit">Save</button></div>
+    </form>
+  </dialog>
+  <p class="note">Always check the original posting before applying, and never pay to obtain an internship.</p>
+</div>

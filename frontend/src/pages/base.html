@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.company }}{% if not title %} · {{ site.tagline }}{% endif %}</title>
+  <meta name="description" content="{{ description }}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' {{ site.api_base }}; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <link rel="canonical" href="{{ site.domain }}{{ path }}">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#007c7c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.company }}">
+  <meta property="og:title" content="{% if title %}{{ title }} · {% endif %}{{ site.company }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ site.domain }}/assets/og-image.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/" aria-label="{{ site.company }} home">
+      <picture><source media="(prefers-color-scheme: dark)" srcset="/assets/stagelink-emblem-dark-128.png"><img src="/assets/stagelink-emblem-128.png" alt="" width="46" height="46"></picture>
+      <span class="brand-text">{{ site.company }}</span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <a class="tab" href="/pilote/" lang="fr">Stages et PFE</a>
+      <a class="tab {{ 'active' if nav == 'tunisia' }}" href="/tunisia/">Tunisia</a>
+      <a class="newwin" href="/tunisia/" target="_blank" rel="noopener" title="Open Tunisia in a new window" aria-label="Open Tunisia in a new window">&#8599;</a>
+      <a class="tab {{ 'active' if nav == 'international' }}" href="/international/">International</a>
+      <a class="newwin" href="/international/" target="_blank" rel="noopener" title="Open International in a new window" aria-label="Open International in a new window">&#8599;</a>
+    </nav>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  <footer class="foot-site">
+    <div class="foot-grid">
+      <div>
+        <strong>&copy; {{ site.year }} {{ site.company }}. All rights reserved.</strong>
+        <p>The {{ site.company }} name and logo are the property of {{ site.company }}. Internship listings come from third-party
+           websites and belong to their respective owners; {{ site.company }} is not affiliated with them and is not an employer or recruiter.</p>
+      </div>
+      <nav aria-label="Legal">
+        <a href="/terms/">Terms of use</a>
+        <a href="/privacy/">Privacy policy</a>
+        <a href="/legal/">Legal notice</a>
+        <a href="mailto:{{ site.email }}">Contact</a>
+      </nav>
+    </div>
+  </footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

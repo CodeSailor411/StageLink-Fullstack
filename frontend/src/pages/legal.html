@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<main class="prose">
+  <h1>Legal notice</h1>
+  <p class="meta">Last updated: {{ site.updated }}</p>
+
+  <h2>Publisher</h2>
+  <ul>
+    <li>Name: {{ site.legal_name|ph }}</li>
+    <li>Registration: {{ site.registration|ph }}</li>
+    <li>Address: {{ site.address|ph }}</li>
+    <li>E-mail: <a href="mailto:{{ site.email }}">{{ site.email|ph }}</a></li>
+    <li>Director of publication: {{ site.publication_director|ph }}</li>
+  </ul>
+
+  <h2>Hosting</h2>
+  <ul>
+    <li>Website: {{ site.frontend_host|ph }}</li>
+    <li>Server and database: {{ site.backend_host|ph }}</li>
+  </ul>
+
+  <h2>Copyright and trademarks</h2>
+  <p>&copy; {{ site.year }} {{ site.company }}. All rights reserved. The Site, its software, design, texts, the compilation of listings, the name {{ site.company }}
+     and the {{ site.company }} logo may not be reproduced, adapted or distributed without prior written permission, except as allowed by law.</p>
+  <p>Third-party names, logos and listing content belong to their owners and appear only to identify the original offers.</p>
+
+  <h2>Internship data</h2>
+  <p>Listings are gathered from publicly available third-party websites, which remain responsible for their content. {{ site.company }} does not guarantee its accuracy and is not
+     a party to any relationship between students and organisations. To report an error or request removal, see our <a href="/terms/">terms of use</a>.</p>
+
+  <h2>Credits</h2>
+  <p>Built with open-source software, each used under its own licence: Flask, Requests, Beautiful Soup, lxml, PyYAML, Gunicorn and Jinja2.
+     </p>
+
+  <h2>Privacy</h2>
+  <p>See our <a href="/privacy/">privacy policy</a>.</p>
+</main>
+{% endblock %}

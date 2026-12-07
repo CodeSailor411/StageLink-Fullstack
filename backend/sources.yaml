@@ -1,0 +1,138 @@
+# sources-version: 5
+# Where the crawler looks. Edit freely - no code changes needed.
+#
+# Per source:
+#   name          label shown on each card
+#   region        tunisia | international | auto (auto = guess from .tn domains / Tunisian city names)
+#   urls          listing pages to start from
+#   link_pattern  regex on the URL path of ONE posting, e.g. "/job/\\d+/"  (best way to find posting links)
+#   aggregator    true for job boards: drops the board's own e-mail addresses and does NOT use the
+#                 site name as "internship giver" when the posting names none
+#   render        true if the site needs JavaScript (pip install playwright && playwright install chromium)
+#   selectors     optional CSS selectors: link, next (listing pages); title, organization, location, description (postings)
+#   max_pages / max_links   per-source overrides
+#   type          html (default) or json_api: a public JSON job feed (urls with {page}, items, fields) - see the Arbeitnow example
+#   enabled       false to skip
+#
+# The crawler obeys robots.txt and waits `delay_seconds` between requests to the same site.
+# Do not add LinkedIn / Indeed / Glassdoor: their terms forbid automated scraping.
+#
+# If a source returns nothing, run `python refresh.py`: it prints WHY (robots.txt, no links recognised, no
+# biomedical internships among the pages read...).
+#
+# Offers on sites that cannot be crawled can still be added one by one:  python add_url.py <link>
+
+settings:
+  user_agent: "StageLinkInternshipBot/1.0 (+https://www.YOUR-DOMAIN; contact@YOUR-DOMAIN)"   # CHANGE-ME: a real contact
+  delay_seconds: 3
+  timeout_seconds: 20
+  respect_robots_txt: true
+  min_biomedical_score: 1   # a posting needs this many biomedical keywords, OR a match on one of your programmes/tracks
+  max_pages: 2
+  max_links: 40
+
+sources:
+  - name: Inria · Stages de recherche
+    region: international
+    country: FR
+    internships_only: true
+    listing_deadlines: true
+    core_only: true
+    urls: ["https://jobs.inria.fr/public/classic/fr/offres?filtre=stage-recherche"]
+    link_pattern: "/public/classic/fr/offres/[0-9]{4}-[0-9]+/?$"
+    max_links: 45
+
+  - name: SFBI · Stages de bioinformatique
+    region: international
+    country: FR
+    aggregator: true
+    require_internship_label: true
+    listing_table: true
+    internships_only: true
+    core_only: true
+    urls: ["https://www.sfbi.fr/emplois/offres-en-cours"]
+    link_pattern: "/emplois/offre/[^/]+/?$"
+    max_links: 75
+
+  - name: Worko · Santé et dispositifs médicaux
+    region: tunisia
+    country: TN
+    aggregator: true
+    require_internship_label: true
+    urls: ["https://worko.tn/emploi/secteur-sante"]
+    link_pattern: "/offres/[^/]+/?$"
+    max_pages: 2
+    max_links: 35
+
+  - name: Axia Solutions · Catalogue PFE
+    region: tunisia
+    country: TN
+    internships_only: true
+    core_only: true
+    urls: ["https://axiasolution.com/pfe"]
+    link_pattern: "/pfe/[^/]+/?$"
+    max_links: 35
+
+  # ---- Tunisia ---------------------------------------------------------------
+  # Both listing pages below were opened on 2026-11-21 and really are filtered to internships (stage / PFE).
+  # NOT verified: how each site's posting pages are laid out, and these sites' robots.txt.
+  # Most offers on general boards are not biomedical; only the biomedical / related ones are kept.
+  - name: Tanitjobs - Stage
+    region: tunisia
+    aggregator: true
+    urls: ["https://www.tanitjobs.com/categories/977/stage-jobs/"]
+    link_pattern: "/job/\\d+/"
+    max_pages: 1            # the page has no "next" link, only a JavaScript "load more" button
+
+  - name: Keejob - Stage / PFE
+    region: tunisia
+    aggregator: true
+    urls: ["https://www.keejob.com/offres-emploi/?job_types=7"]
+    link_pattern: "/offres-emploi/\\d+/"
+    max_pages: 3            # follows "next page" links if the site has them
+
+  # ---- Add your own: hospitals, device distributors, faculties, companies you want to follow ------------
+  - name: Faculty / school internship board (e.g. your own institute)
+    region: tunisia
+    enabled: false
+    urls: ["https://example.tn/stages"]
+
+  # ---- International -------------------------------------------------------------------------------
+  # No verified source yet. Add a company careers page or board whose listing page you have opened, or use add_url.py.
+  - name: Company careers page (e.g. a medical-device manufacturer)
+    region: international
+    enabled: false
+    render: true
+    urls: ["https://example.com/careers/internships"]
+
+  # International: Arbeitnow publishes a free public JSON job feed (no key needed; mostly Europe).
+  # Only internships matching your programmes are kept. Unverified live: run refresh.py and read the report.
+  - name: "Arbeitnow (Europe)"
+    type: json_api
+    region: international
+    aggregator: true
+    urls: ["https://www.arbeitnow.com/api/job-board-api?page={page}"]
+    items: data
+    max_pages: 5
+
+  # iAgora: internship board for Tunisia and Europe. Company names are hidden on the listing for non-members
+  # (so "Offered by" may be empty); the description sometimes names the company or gives a contact.
+  - name: "iAgora - Tunisia internships (health + engineering)"
+    region: tunisia
+    aggregator: true
+    urls: ["https://www.iagora.com/work/fr/stages/tunisie",
+           "https://www.iagora.com/work/fr/stages-et-emplois/ind-sante/tunisie",
+           "https://www.iagora.com/work/fr/stages-et-emplois/ingenierie/tunisie"]
+    link_pattern: "/work/fr/offre/"
+    max_pages: 1
+    max_links: 60
+
+  - name: "iAgora - Europe health internships"
+    region: international
+    aggregator: true
+    urls: ["https://www.iagora.com/work/en/internships/in-health/europe",
+           "https://www.iagora.com/work/en/internships/in-health/europe?offset=50",
+           "https://www.iagora.com/work/en/internships/in-health/europe?offset=100"]
+    link_pattern: "/work/en/offer/"
+    max_pages: 1
+    max_links: 50

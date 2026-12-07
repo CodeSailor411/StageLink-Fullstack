@@ -1,0 +1,24 @@
+Third-party software used by StageLink
+=====================================
+
+Each component below is used under its own licence, which continues to apply to it.
+Licences are summarised from the projects' public documentation; confirm exact terms
+with `pip-licenses` (or each project's repository) before you redistribute anything.
+
+Backend (Python)
+  Flask, Werkzeug, Jinja2, MarkupSafe ........ BSD-3-Clause
+  lxml ....................................... BSD-3-Clause
+  Requests ................................... Apache-2.0
+  Beautiful Soup 4 ........................... MIT
+  PyYAML ..................................... MIT
+  Gunicorn ................................... MIT
+  Playwright (optional) ...................... Apache-2.0
+
+Logo
+  The StageLink logo (two figures joined by a teal arch, with the "StageLink" lettering) was supplied by the owner as a PNG
+  file. Its origin is not recorded here: confirm you hold the rights to it, including the lettering, and protect the name and
+  logo by trademark registration. The website uses scaled copies and a light-on-dark recolour of that file.
+
+Internship data
+  Internship listings are collected from third-party websites. They are not covered by
+  the StageLink licence and remain the property of their publishers.
